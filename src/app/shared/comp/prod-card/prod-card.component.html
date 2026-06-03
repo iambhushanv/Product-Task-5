@@ -1,0 +1,24 @@
+
+<div class="card mb-5" *ngFor="let prod of getProdArr; trackBy: trackByFun">
+    <div class="card-header font-weight-bold">
+        {{prod.pName}}
+    </div>
+    <div class="card-body">
+        {{prod.pInfo}}
+        <strong>{{prod.pStatus}}</strong>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+        <button 
+        (click)="onUpdate(prod, 'InProgress')"
+        [disabled]="prod.pStatus==='InProgress'"
+        mat-raised-button color="primary">InProgress</button>
+        <button
+        (click)="onUpdate(prod, 'Dispatched')" 
+        [disabled]="prod.pStatus==='Dispatched'"
+        mat-raised-button color="accent">Dispatched</button>
+        <button 
+        (click)="onUpdate(prod, 'Delivered')"
+        [disabled]="prod.pStatus==='Delivered'"
+        mat-raised-button color="warn">Delivered</button>
+    </div>
+</div>
